@@ -4,8 +4,16 @@ This library utilizes model classes (aka [POJOs](https://en.wikipedia.org/wiki/P
 make the data from the JSON Api read- and writeable in Java. To simplify documentation, this process is outsourced
 to this wiki page.
 
+**Models available:**
+
+- [Check](#check)
+- [Ping](#ping)
+- [Status Flip](#statusflip]
+- [Integration](#integration)
 
 ## Check
+
+[_(to the top)_](#overview-of-model-objects)
 
 The `Check` class represents a status check.
 
@@ -45,6 +53,8 @@ this check.
 
 
 ## Ping
+
+[_(to the top)_](#overview-of-model-objects)
 
 ⚠️ Pings are not available in read-only mode ⚠️ 
 
