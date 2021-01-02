@@ -19,3 +19,9 @@ Every method also supports an attached message:
 ```java
 client.fail("Could not execute the job: " + reason); //Sends this string to healthchecks.io, which will be visible on the dashboard
 ```
+
+You can use a custom host as well:
+
+```java
+HealthchecksClient client = Healthchecks.forUuid("healthchecks.example.com", "<uuid>");
+```
