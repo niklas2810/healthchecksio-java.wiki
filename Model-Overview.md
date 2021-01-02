@@ -13,7 +13,7 @@ to this wiki page.
 
 ## Check
 
-[_(to the top)_](#overview-of-model-objects)
+[_(Back to the Top)_](#overview-of-model-objects)
 
 The `Check` class represents a status check.
 
@@ -54,7 +54,7 @@ this check.
 
 ## Ping
 
-[_(to the top)_](#overview-of-model-objects)
+[_(Back to the Top)_](#overview-of-model-objects)
 
 ⚠️ Pings are not available in read-only mode ⚠️ 
 
@@ -74,12 +74,15 @@ otherwise you will get the last 1000 pings of a check.
 
 ## StatusFlip
 
+[_(Back to the Top)_](#overview-of-model-objects)
+
 The `StatusFlip` class represents an up/down event for a check.
 
 - `timestamp`: The date of the event.
 - `up`: Whether this check went up/down.
 
 ## Integration
+
 
 The `Integration` class represents a notification channel registered in healthchecks.io. You can find the notification channels available
 [here](https://github.com/healthchecks/healthchecks/blob/63beeb05a177f4c47d4bad46b511d37973b38416/hc/api/models.py#L28) in
