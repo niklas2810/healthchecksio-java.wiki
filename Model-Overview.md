@@ -8,7 +8,7 @@ to this wiki page.
 
 - [Check](#check)
 - [Ping](#ping)
-- [Status Flip](#statusflip]
+- [Status Flip](#statusflip)
 - [Integration](#integration)
 
 ## Check
@@ -83,6 +83,7 @@ The `StatusFlip` class represents an up/down event for a check.
 
 ## Integration
 
+[_(Back to the Top)_](#overview-of-model-objects)
 
 The `Integration` class represents a notification channel registered in healthchecks.io. You can find the notification channels available
 [here](https://github.com/healthchecks/healthchecks/blob/63beeb05a177f4c47d4bad46b511d37973b38416/hc/api/models.py#L28) in
