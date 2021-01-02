@@ -32,4 +32,50 @@ The `Check` class represents a status check.
 - `readOnlyKey`: **Only** available when using a read-only API key. This is also called `uniqueKey` and is used to identify the check at some endpoints (because you don't receive the actual UUID of the check). Is not present when using a full-access API key.
 - `unique`: The values (String array) which must be unique to treat a check as an individual object (allowed: `name`, `tags`, `timeout`, and `grace`). Example: If you set this to `name`, two checks with the name "Test" will be treated as if they were the same (e.g. the check will be updated instead of creating a new one).
 
+Methods:
 
+- `boolean usesCronSchedule()`: Whether this check uses the cron schedule or the fixed number of seconds (`timeout`).
+- `boolean isReadOnly()`: Whether this check was retrieved with a read-only API key.
+- (!) `boolean hasIntegration(Integration integation / String id)`:
+Whether an integration (`integration` / with id `id`) is enabled for 
+this check.
+- (!) `String getUuid()`: Parsed the check UUID from the ping url.
+- `String getUuidOrUniqueKey()`: Returns the unique key if in read-only mode, otherwise the UUID is returned.
+
+
+
+## Ping
+
+⚠️ Pings are not available in read-only mode ⚠️ 
+
+The `Ping` class represents a single ping to a single check.
+
+If you have a free account, the last 100 pings will be retrieved,
+otherwise you will get the last 1000 pings of a check.
+
+- `type`: The type of the ping (can be `start`, `success`, `fail`).
+- `timestamp`: The date of the ping.
+- `pingIndex`: Starts at 1 and counts up for every ping received.
+- `scheme`: Indicates how the ping was received (can be `http`, `https` or `email`).
+- `remoteAddress`: The IP of the ping sender.
+- `method`: The request method of the HTTP request (can be `GET`, `POST`, `PUT`, `DELETE`).
+- `userAgent`: The user agent of the HTTP request. For example, `healthchecksio-java`'s user agent is `healthchecksio-java:<version>`.
+- `duration`: The duration of the event (if a /start request was sent before this), including milliseconds.
+
+## StatusFlip
+
+The `StatusFlip` class represents an up/down event for a check.
+
+- `timestamp`: The date of the event.
+- `up`: Whether this check went up/down.
+
+## Integration
+
+The `Integration` class represents a notification channel registered in healthchecks.io. You can find the notification channels available
+[here](https://github.com/healthchecks/healthchecks/blob/63beeb05a177f4c47d4bad46b511d37973b38416/hc/api/models.py#L28) in
+the source code.
+
+- `id`: The id of the integration. This is the one which is returned for
+a single check as well.
+- `name`: The user-specified name of the integration.
+- `kind`: The internal name of the integration (available in the source code).
