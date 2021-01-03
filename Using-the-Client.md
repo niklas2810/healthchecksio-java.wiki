@@ -36,3 +36,12 @@ You can use this to check whether the ping was received:
 ```java
 boolean received = client.success().get().isSuccessful​();
 ```
+
+You can read the response from healthchecks.io as well:
+
+```java
+String message = client.success().get().body().string();
+```
+
+For details on what healthchecks.io will respond with, please
+refer to the [Pinging API](https://healthchecks.io/docs/http_api/) docs.
