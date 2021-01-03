@@ -9,7 +9,7 @@ HealthchecksManager manager = Healthchecks.manager("<api-key>");
 or for a custom instance:
 
 ```java
-HealthchecksManager manager = Healthchecks.manager("healthchecks.example.com", "<api-key>");
+HealthchecksManager manager = Healthchecks.manager("https://healthchecks.example.com", "<api-key>");
 ```
 
 `<api-key>` can either be your normal API key, unlocking all features, or your read-only key, which will
