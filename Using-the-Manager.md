@@ -1,5 +1,7 @@
 # Using the Management API
 
+Please refer to the [Javadoc Documentation](https://niklas2810.github.io/healthchecksio-java/apidocs/com/niklasarndt/healthchecksio/HealthchecksManager.html) for details on method usage and behavior!
+
 ## Create a Manager object
 
 ```java
