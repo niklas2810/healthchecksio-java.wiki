@@ -1,11 +1,19 @@
-Creating a Healthchecks client is quite straightforward.
+Please refer to the [Javadoc Documentation](https://niklas2810.github.io/healthchecksio-java/apidocs/com/niklasarndt/healthchecksio/HealthchecksClient.html) for details regarding methods and behavior!
+
+## Creating a Client
 
 ```java
 //Creates a new healthchecks.io pinging client for the specified UUID
 HealthchecksClient client = Healthchecks.forUuid("<uuid>"); 
 ```
 
-Use these commands to send events to healthchecks.io:
+You can use a custom host as well:
+
+```java
+HealthchecksClient client = Healthchecks.forUuid("healthchecks.example.com", "<uuid>");
+```
+
+## Sending Events
 
 ```java
 client.start(); //The job has just begun
@@ -14,14 +22,17 @@ client.fail(); //The job failed unexpectedly
 client.exitCode(5); //The job exited with a specific exit code. Non-Zero exit codes will trigger alerts.
 ```
 
-Every method also supports an attached message:
+## Attaching messages
 
 ```java
 client.fail("Could not execute the job: " + reason); //Sends this string to healthchecks.io, which will be visible on the dashboard
 ```
 
-You can use a custom host as well:
+## Checking the response
+
+The Client will respond with a [OkHttp Response](https://javadoc.io/doc/com.squareup.okhttp3/okhttp/3.14.9/okhttp3/Response.html).
+You can use this to check whether the ping was received:
 
 ```java
-HealthchecksClient client = Healthchecks.forUuid("healthchecks.example.com", "<uuid>");
+boolean received = client.success().get().isSuccessful​();
 ```
