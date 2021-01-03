@@ -4,6 +4,9 @@ This library utilizes model classes (aka [POJOs](https://en.wikipedia.org/wiki/P
 make the data from the JSON Api read- and writeable in Java. To simplify documentation, this process is outsourced
 to this wiki page.
 
+Visit the docs for the [Management API](https://healthchecks.io/docs/api/) on healthchecks.io for
+detailed descriptions of the routes and responses available.
+
 **Models available:**
 
 - [Check](#check)
